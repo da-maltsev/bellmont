@@ -112,6 +112,10 @@ const currentPath = Astro.url.pathname;
   
   themeToggle?.addEventListener('click', () => {
     const isDark = document.documentElement.classList.toggle('dark');
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    try {
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      // remember the system theme at the moment of choice: if it changes later, the site follows it again
+      localStorage.setItem('theme-system', window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (e) {}
   });
 </script>
