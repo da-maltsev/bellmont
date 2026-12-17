@@ -8,6 +8,7 @@ import ServiceCard from '../components/ServiceCard.astro';
 import BenefitsStrip from '../components/BenefitsStrip.astro';
 import BookingWidget from '../components/BookingWidget.astro';
 import TableBookingModal from '../components/TableBookingModal.astro';
+import KaraokeBookingModal from '../components/KaraokeBookingModal.astro';
 import SchemaOrg from '../components/SchemaOrg.astro';
 import TwoGisBadge from '../components/TwoGisBadge.astro';
 
@@ -62,6 +63,7 @@ const services = [
   <Fragment slot="head">
     <link rel="dns-prefetch" href="https://book.guestme.ru" />
     <link rel="preconnect" href="https://book.guestme.ru" />
+    <link rel="dns-prefetch" href="https://hotel-bellmont.services-catalog.travelline.ru" />
   </Fragment>
   <Header />
   <SchemaOrg />
@@ -79,6 +81,13 @@ const services = [
         class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3 rounded-lg transition-colors cursor-pointer"
       >
         Забронировать столик
+      </button>
+      <button
+        type="button"
+        data-karaoke-open
+        class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3 rounded-lg transition-colors cursor-pointer"
+      >
+        Забронировать караоке-зал
       </button>
       <a
         href={`${base}/hotel/`}
@@ -209,6 +218,7 @@ const services = [
     </Section>
 
     <TableBookingModal />
+    <KaraokeBookingModal />
 
   </main>
   
