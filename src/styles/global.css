@@ -22,7 +22,12 @@
   --color-black: #000000;
 }
 
+:root {
+  color-scheme: light;
+}
+
 .dark {
+  color-scheme: dark;
   --color-primary: #c45c66;
   --color-primary-dark: #e08a92;
   --color-cream: #2d2d2d;

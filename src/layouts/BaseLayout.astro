@@ -33,6 +33,7 @@ const bgImage = `${base}/images/background.webp`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#722F37" />
+    <meta name="color-scheme" content="light dark" />
 
     <title>{fullTitle ? title : `${title} | Бельмонт`}</title>
     <meta name="description" content={description} />
@@ -69,11 +70,37 @@ const bgImage = `${base}/images/background.webp`;
 
     <script is:inline>
       (function() {
-        const stored = localStorage.getItem('theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (stored === 'dark' || (!stored && prefersDark)) {
-          document.documentElement.classList.add('dark');
-        }
+        var root = document.documentElement;
+        var mql = window.matchMedia('(prefers-color-scheme: dark)');
+        var sys = function() { return mql.matches ? 'dark' : 'light'; };
+        var apply = function(t) { root.classList.toggle('dark', t === 'dark'); };
+        var theme = null;
+        try {
+          var stored = localStorage.getItem('theme');
+          var chosenAt = localStorage.getItem('theme-system');
+          if (stored && !chosenAt) {
+            // legacy choice made before system-theme tracking: keep it, remember the current system theme
+            localStorage.setItem('theme-system', sys());
+          } else if (stored && chosenAt !== sys()) {
+            // system theme changed since the manual choice: follow the system again
+            localStorage.removeItem('theme');
+            localStorage.removeItem('theme-system');
+            stored = null;
+          }
+          theme = stored;
+        } catch (e) {}
+        apply(theme || sys());
+
+        // live reaction: when the OS theme flips, drop the manual override and follow it
+        var onChange = function() {
+          try {
+            localStorage.removeItem('theme');
+            localStorage.removeItem('theme-system');
+          } catch (e) {}
+          apply(sys());
+        };
+        if (mql.addEventListener) mql.addEventListener('change', onChange);
+        else if (mql.addListener) mql.addListener(onChange);
       })();
     </script>
 
